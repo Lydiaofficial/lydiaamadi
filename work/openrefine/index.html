@@ -806,7 +806,13 @@ body.menu-open .logo{opacity:1}
 .bd-bt .bd-lab{position:absolute;left:clamp(14px,1.6vw,24px);bottom:clamp(12px,1.4vw,20px);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .bd-bt.bd-dk .bd-lab{color:rgba(255,255,255,.6)}
 .bd-s7{grid-column:span 7}.bd-s5{grid-column:span 5}.bd-s6{grid-column:span 6}.bd-s4{grid-column:span 4}.bd-s8{grid-column:span 8}.bd-s12{grid-column:span 12}
-.bd-bt.bd-img{display:block;min-height:0}.bd-bt.bd-img img{display:block;width:100%;height:auto}
+.bd-bt.bd-img{display:flex;flex-direction:column;min-height:0}.bd-bt.bd-img img{display:block;width:100%;height:auto}
+.bd-bt.bd-img .bd-lab,.bd-bt.bd-frame .bd-lab{position:static;padding:12px clamp(14px,1.6vw,24px) 14px}
+.bd-bt.bd-frame{display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.2vw,16px);padding:clamp(14px,1.6vw,24px) clamp(14px,1.6vw,24px) 0}
+.bd-bt.bd-frame img{display:block;width:100%;height:auto;border-radius:clamp(8px,1vw,14px)}
+.bd-bt.bd-frame .bd-lab{padding-left:0;margin-top:auto}
+.bd-vid video{display:block;height:min(560px,72vh);max-width:86%;width:auto;border-radius:clamp(14px,1.6vw,22px);margin:clamp(22px,2.6vw,40px) 0 clamp(46px,4vw,60px);box-shadow:0 24px 40px -24px rgba(0,0,0,.35)}
+.bd-s3{grid-column:span 3}
 .bd-bt .bd-ico{width:clamp(110px,14vw,210px);height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.14))}
 .bd-sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));width:100%;height:100%;align-self:stretch}
 .bd-sw div{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:16px;min-height:clamp(150px,16vw,240px);font-size:12px;line-height:1.3}
@@ -830,7 +836,8 @@ body.menu-open .logo{opacity:1}
 .bd-row figure:hover img{transform:translateY(-8%) rotate(-4deg)}
 .bd-row.bd-sm img{width:clamp(54px,6.4vw,100px)}
 #brand .pagefoot{margin-top:8vh}
-@media (max-width:760px){.bd-s7,.bd-s5,.bd-s6,.bd-s4,.bd-s8{grid-column:span 12}.bd-br-h{grid-template-columns:1fr}.bd-br-h .bd-cs{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+.bd-s3{}
+@media (max-width:760px){.bd-s3,.bd-s7,.bd-s5,.bd-s6,.bd-s4,.bd-s8{grid-column:span 12}.bd-br-h{grid-template-columns:1fr}.bd-br-h .bd-cs{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
 @media (prefers-reduced-motion:reduce){.bd-bt{opacity:1;transform:none;filter:none;transition:none}.bd-tiles i,.bd-wall img{animation:none}}
 </style>
 </head>
@@ -1947,17 +1954,18 @@ body.menu-open .logo{opacity:1}
         bdTile('bd-s12', bdSw([['Pink', '#ff8fc7', '#2b0a1c'], ['Hot pink', '#ff2f8e'], ['Ink', '#231a2e'], ['Soft text', '#5a4f66'], ['Indigo', '#5b4bff'], ['Dark grey', '#2b2b2b'], ['Paper', '#fafafa', '#231a2e']]), '') +
         bdTile('bd-s4', bdTyp('"Gabarito",var(--sans)', 'Gabarito', BD_ABC, 800), 'Type') +
         bdTile('bd-s8 bd-img', `<img src="${BD_I}plonky/fetch.jpg" alt="Five slides of a dog chasing a ball, lining up across a carousel" loading="lazy">`, 'Hero carousel') +
-        bdTile('bd-s6 bd-img', `<img src="${BD_I}plonky/fruit.jpg" alt="Sample carousel: Squeeze the day" loading="lazy">`, '') +
-        bdTile('bd-s6 bd-img', `<img src="${BD_I}plonky/gelato.jpg" alt="Sample carousel: Five scoops, zero regrets" loading="lazy">`, '') },
+        bdTile('bd-s4 bd-vid', `<video src="${BD_I}plonky/fetch.mp4" poster="${BD_I}plonky/fetch-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The fetch film: a dog chases a ball across five slides"></video>`, 'Motion') +
+        bdTile('bd-s8 bd-frame', `<img src="${BD_I}plonky/fruit.jpg" alt="Sample carousel: Squeeze the day" loading="lazy"><img src="${BD_I}plonky/gelato.jpg" alt="Sample carousel: Five scoops, zero regrets" loading="lazy">`, 'Sample carousels') },
     { id: 'fleeep', n: 'Fleeep', line: 'A notes app for people who make things. Three stacked cards for the mark, and stickers for everything you can save.', cs: 'fleeep',
       html: () =>
-        bdTile('bd-s7', `<span class="bd-wm-fleeep"><img src="${BD_I}fleeep/stack.svg" alt="">fleeep</span>`, 'Logo') +
-        bdTile('bd-s5 bd-dk', `<img class="bd-ico" src="${BD_I}fleeep/mono.svg" alt="Fleeep mono mark" style="filter:invert(1)">`, 'Mono mark', 'background:#111') +
+        bdTile('bd-s6', `<span class="bd-wm-fleeep"><img src="${BD_I}fleeep/stack.svg" alt="">fleeep</span>`, 'Logo') +
+        bdTile('bd-s3', `<img class="bd-ico" src="${BD_I}fleeep/icon.png" alt="Fleeep app icon">`, 'App icon', 'background:#fff') +
+        bdTile('bd-s3 bd-dk', `<img class="bd-ico" src="${BD_I}fleeep/mono.svg" alt="Fleeep mono mark" style="filter:invert(1)">`, 'Mono mark', 'background:#111') +
         bdTile('bd-s12', bdSw([['Blue', '#6FA3E0'], ['Pink', '#EE8E98'], ['Yellow', '#F2B94B', '#111'], ['Green', '#8FD4A5', '#111'], ['Orange', '#F28C5E'], ['Ink', '#111111'], ['Paper', '#FAFAFA', '#111']]), '') +
         bdTile('bd-s4', bdTyp('var(--sans)', 'Geist', BD_ABC, 700), 'Type') +
         bdTile('bd-s8', `<div class="bd-wall">${BD_STICK.map(([k, x, y, w, r], i) => `<img src="${BD_I}fleeep/st-${k}.svg" alt="" style="--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--k:${i}">`).join('')}</div>`, 'Stickers') +
-        bdTile('bd-s4', `<img class="bd-ico" src="${BD_I}fleeep/icon.png" alt="Fleeep app icon">`, 'App icon', 'background:#fff') +
-        bdTile('bd-s8 bd-img', `<img src="${BD_I}fleeep/landing.jpg" alt="Fleeep landing frame: Every idea, close at hand, with stickers around it" loading="lazy">`, '') },
+        bdTile('bd-s4 bd-vid', `<video src="${BD_I}fleeep/promo.mp4" poster="${BD_I}fleeep/promo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Fleeep promo film"></video>`, 'Motion') +
+        bdTile('bd-s8 bd-frame', `<img src="${BD_I}fleeep/landing.jpg" alt="Fleeep landing frame: Every idea, close at hand, with stickers around it" loading="lazy">`, 'Landing frame') },
     { id: 'churble', n: 'Churble', line: 'Spelling, vocabulary and words, with Pip and friends. Formerly Warble. Chunky, bright and made to be tapped.', cs: 'warble',
       html: () =>
         bdTile('bd-s7', bdTiles, 'Wordmark, Fredoka 700') +
@@ -1978,6 +1986,7 @@ body.menu-open .logo{opacity:1}
     fl.href = 'https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Fredoka:wght@700&family=Lexend:wght@400&display=swap';
     document.head.appendChild(fl);
     $('#brands').innerHTML = BRANDS.map(b => `<section class="bd-br" id="br-${b.id}" aria-label="${b.n}"><header class="bd-br-h"><h2>${b.n}</h2><p>${b.line}</p><button class="bd-cs" data-open="${b.cs}" data-mag>Case study →</button></header><div class="bd-bg-grid">${b.html()}</div></section>`).join('');
+    if (still) $$('#brands video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
     const bio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('bd-seen'); bio.unobserve(e.target); } }), { root: brandEl, threshold: .12 });
     $$('.bd-bt', brandEl).forEach(t => bio.observe(t));
   }
