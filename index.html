@@ -1753,6 +1753,9 @@ body.menu-open .logo{opacity:1}
   const dshot = (p, k) => { const L = SHOTS[p.id], i = k % L.length, r = (SHOTR[p.id] || [])[i] || .6, mode = r < .42 ? 'contain' : r > .72 ? 'pan' : r < .52 ? 'top wide' : 'top';
     return `<div class="c-dshot ${mode}" style="--ty:${(-(r - VIS) / r * 100).toFixed(1)}%;--dur:${Math.min(26, 6 + r * 5).toFixed(1)}s"><img src="${L[i]}" alt="" loading="lazy"></div>`; };
   const dinner = (p, k) => SHOTS[p.id] ? dshot(p, k) : `<div class="c-ds"><div class="c-side"><b>${p.n}</b><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="c-main">${GDK[k % 3](p)}</div></div>`;
+  /* desktop screens for a project shown mainly on phones */
+  const DSHOTS = { plonky: ['images/plonky/d00.jpg', 'images/plonky/d01.jpg', 'images/plonky/d02.jpg', 'images/plonky/d03.jpg', 'images/plonky/d04.jpg', 'images/plonky/d05.jpg', 'images/plonky/d06.jpg', 'images/plonky/d07.jpg', 'images/plonky/d08.jpg', 'images/plonky/d09.jpg'] };
+  const deskAt = (p, src, t, dw, par) => `<div class="c-dk c-par" style="--dw:${dw}cqw" data-par="${par}"><div class="c-dki ${t}">${bbar(p)}<div class="c-dshot top" style="--ty:${(-(.625 - VIS) / .625 * 100).toFixed(1)}%;--dur:9s"><img src="${src}" alt="" loading="lazy"></div></div></div>`;
   const desk = (p, k, t, dw, par) => `<div class="c-dk c-par" style="--dw:${dw}cqw" data-par="${par}"><div class="c-dki ${t}">${bbar(p)}${dinner(p, k)}</div></div>`;
   const POS = ['50% 50%', '20% 60%', '80% 40%', '50% 85%', '35% 25%'];
   let curBg = null, figN = 0;
@@ -1781,13 +1784,15 @@ body.menu-open .logo{opacity:1}
     const txt = (t, body, cls = '') => body ? `<div class="c-txt ${cls}"><h2 class="rv">${t}</h2><p class="rv d1">${body}</p></div>` : '';
     h += `<section class="c-two"><div class="c-txt"><div class="c-hl rv">${c.hl.map(([a, b], i) => `<div><span>${a}</span><span>${b}</span><span>${String(i + 1).padStart(2, '0')}</span></div>`).join('')}</div><h2 class="rv">The idea</h2><p class="rv d1">${c.idea}</p></div>${fig('terrain', ph ? '4/5' : '1/1', ph ? phone(p, PK.idea, 't0', 42, 40) : desk(p, PK.idea, 't0', 84, 40))}</section>`;
     h += `<div class="c-full">${fig('bands:-22deg:0', '16/8', ph ? phone(p, PK.full[0], 't0', 17, 60) + phone(p, PK.full[1], 't0', 19, -30) + phone(p, PK.full[2], 't0', 17, 90) : desk(p, PK.full[0], 't0', 46, 50) + desk(p, PK.full[1], 't2', 40, -20), '', 4)}</div>`;
-    if (c.context) h += `<div class="c-sp"></div><section class="c-two low"><div class="flip">${fig('field', ph ? '1/1' : '5/4', ph ? phone(p, PK.ctx, 't0', 36, 50) : desk(p, PK.ctx, 't0', 82, 40))}</div>${txt('The context', c.context, 'r')}</section>`;
+    const D = DSHOTS[p.id];
+    if (D) h += `<div class="c-sp"></div><div class="c-full">${fig('bands:18deg:1', '16/8', deskAt(p, D[2], 't0', 46, 50) + deskAt(p, D[3], 't2', 40, -20), '', 4)}</div>`;
+    if (c.context) h += `<div class="c-sp"></div><section class="c-two low"><div class="flip">${fig('field', ph && !D ? '1/1' : '5/4', D ? deskAt(p, D[7], 't0', 82, 40) : ph ? phone(p, PK.ctx, 't0', 36, 50) : desk(p, PK.ctx, 't0', 82, 40))}</div>${txt('The context', c.context, 'r')}</section>`;
     if (c.challenge) h += `<div class="c-sp"></div><section class="c-two mid">${txt('The challenge', c.challenge)}${fig('bands:24deg:3', '5/4', ph ? ['t0', 't1', 't2', 't3'].map((t, i) => phone(p, PK.ch[i], t, 19, 20 + i * 30)).join('') : desk(p, PK.ch[0], 't3', 82, 30), '', 2.6)}</section>`;
     const TB = ['', '#1b1b1e', '', '#d6d6da', '#2a2a2f', '', '#1b1b1e'], TT = ['t0', 't3', 't0', 't1', 't2', 't0', 't3'];
     const DB = ['', '#1b1b1e', '#d6d6da', '#2a2a2f', ''], DT = ['t0', 't2', 't0', 't3', 't0'];
     const tiles = ph ? PK.strip.map((k, i) => [k, TT[i % 7], TB[i % 7]]) : PK.strip.map((k, i) => [k, DT[i % 5], DB[i % 5]]);
     h += `<section class="c-strip" aria-label="Screens" style="--n:${tiles.length}"><div class="c-pin"><div class="c-row">${tiles.map(([k, t, bg]) => `<div class="c-tile seen${ph ? '' : ' wide'}"${bg ? ` style="background:${bg}"` : ''}>${ph ? `<div class="c-ph"><div class="c-phi">${scr(p, k, t)}</div></div>` : `<div class="c-dk"><div class="c-dki ${t}">${bbar(p)}${dinner(p, k)}</div></div>`}</div>`).join('')}</div><p class="c-count"><b>01</b> / ${String(tiles.length).padStart(2, '0')}</p></div></section>`;
-    h += `<div class="c-sp"></div><section class="c-two"><div></div>${txt('The outcome', c.outcome, 'r')}</section>${more}${next}</div>`;
+    h += `<div class="c-sp"></div><section class="c-two">${D ? fig('terrain', '5/4', deskAt(p, D[9], 't0', 82, 30)) : '<div></div>'}${txt('The outcome', c.outcome, 'r')}</section>${more}${next}</div>`;
     return h;
   }
   const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); cio.unobserve(e.target); } }), { threshold: .14, rootMargin: '0px 0px -6% 0px' });
