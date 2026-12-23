@@ -791,6 +791,47 @@ body.menu-open .logo{opacity:1}
 .bigname.rise .btag{animation:labin2 .6s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(1.55s + var(--k) * 120ms)}
 @keyframes labin2{from{opacity:0;transform:translateY(8px)}}
 @media (max-width:760px){.btag.t3,.btag.t4{display:none}.btag{font-size:11px}}
+
+/* ---------- Brand ---------- */
+#brand .bd-br{position:relative;z-index:2;padding:12vh var(--gr) 4vh var(--gl);border-top:1px solid var(--line)}
+#brand .bd-br:first-of-type{border-top:0}
+.bd-br-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 30px;align-items:end;margin-bottom:5vh}
+.bd-br-h h2{margin:0;font-weight:400;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;font-size:clamp(3rem,10vw,10rem)}
+.bd-br-h p{margin:0;grid-column:1;max-width:40ch;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.4;color:var(--mut)}
+.bd-br-h .bd-cs{all:unset;cursor:pointer;grid-column:2;grid-row:1 / span 2;align-self:end;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:3px;white-space:nowrap}
+.bd-br-h .bd-cs:focus-visible{outline:1.5px solid var(--fg);outline-offset:4px}
+.bd-bg-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.bd-bt{position:relative;border-radius:clamp(14px,1.6vw,24px);background:var(--card);overflow:hidden;min-height:clamp(220px,26vw,420px);display:grid;place-items:center;opacity:0;transform:translateY(40px);filter:blur(10px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.2,1),filter .9s}
+.bd-bt.bd-seen{opacity:1;transform:none;filter:none}
+.bd-bt .bd-lab{position:absolute;left:clamp(14px,1.6vw,24px);bottom:clamp(12px,1.4vw,20px);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.bd-bt.bd-dk .bd-lab{color:rgba(255,255,255,.6)}
+.bd-s7{grid-column:span 7}.bd-s5{grid-column:span 5}.bd-s6{grid-column:span 6}.bd-s4{grid-column:span 4}.bd-s8{grid-column:span 8}.bd-s12{grid-column:span 12}
+.bd-bt.bd-img{display:block;min-height:0}.bd-bt.bd-img img{display:block;width:100%;height:auto}
+.bd-bt .bd-ico{width:clamp(110px,14vw,210px);height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.14))}
+.bd-sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));width:100%;height:100%;align-self:stretch}
+.bd-sw div{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:16px;min-height:clamp(150px,16vw,240px);font-size:12px;line-height:1.3}
+.bd-sw div.lt{box-shadow:inset 0 0 0 1px var(--line)}
+.bd-sw b{font-weight:500;font-size:13px}.bd-sw span{font-family:var(--mono);font-size:11px;opacity:.75}
+.bd-tp{align-self:stretch;justify-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2vw,30px) clamp(18px,2vw,30px) clamp(40px,4vw,56px)}
+.bd-tp .bd-aa{font-size:clamp(5rem,11vw,10rem);line-height:.9}
+.bd-tp .bd-nm{font-size:clamp(1.1rem,1.6vw,1.5rem)}
+.bd-tp .bd-gl{font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.5;color:var(--mut);word-break:break-word}
+.bd-wm-plonky{font-family:"Gabarito",var(--sans);font-weight:800;letter-spacing:-.04em;font-size:clamp(4rem,10vw,9rem);color:#231a2e}
+.bd-wm-fleeep{display:flex;align-items:center;gap:.28em;font-family:var(--sans);font-weight:700;letter-spacing:-.05em;font-size:clamp(3.6rem,8.6vw,8rem);color:#111}
+.bd-wm-fleeep img{width:1.05em;height:auto}
+.bd-tiles{display:flex;gap:.17em;font-family:"Fredoka",var(--sans);font-weight:700;font-size:clamp(1.6rem,4vw,3.6rem)}
+.bd-tiles i{font-style:normal;display:grid;place-items:center;width:1.5em;height:1.75em;border-radius:.44em;color:#fff;transform:rotate(var(--r));animation:bdbob 3.2s ease-in-out infinite;animation-delay:calc(var(--k) * -.4s)}
+@keyframes bdbob{50%{translate:0 -6%}}
+.bd-wall{position:relative;width:100%;height:100%;min-height:clamp(300px,34vw,520px)}
+.bd-wall img{position:absolute;width:var(--w);left:var(--x);top:var(--y);transform:rotate(var(--r));animation:bdbob 4s ease-in-out infinite;animation-delay:calc(var(--k) * -.7s)}
+.bd-row{display:flex;justify-content:space-around;align-items:flex-end;flex-wrap:wrap;gap:clamp(10px,2vw,30px);width:100%;padding:clamp(24px,3vw,44px) clamp(16px,2vw,30px) clamp(46px,4vw,60px)}
+.bd-row figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.bd-row img{width:clamp(64px,9vw,140px);height:auto;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.bd-row figure:hover img{transform:translateY(-8%) rotate(-4deg)}
+.bd-row.bd-sm img{width:clamp(54px,6.4vw,100px)}
+#brand .pagefoot{margin-top:8vh}
+@media (max-width:760px){.bd-s7,.bd-s5,.bd-s6,.bd-s4,.bd-s8{grid-column:span 12}.bd-br-h{grid-template-columns:1fr}.bd-br-h .bd-cs{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+@media (prefers-reduced-motion:reduce){.bd-bt{opacity:1;transform:none;filter:none;transition:none}.bd-tiles i,.bd-wall img{animation:none}}
 </style>
 </head>
 <body>
@@ -811,6 +852,7 @@ body.menu-open .logo{opacity:1}
     <button data-go="work" data-mag>Work</button>
     <button data-go="about" data-mag>About</button>
     <button data-go="writing" data-mag>Writing</button>
+    <button data-go="brand" data-mag>Brand</button>
     <button data-go="contact" data-mag>Contact</button>
   </nav>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
@@ -844,7 +886,8 @@ body.menu-open .logo{opacity:1}
     <button data-go="work" style="--i:1"><small>02</small>Work</button>
     <button data-go="about" style="--i:2"><small>03</small>About</button>
     <button data-go="writing" style="--i:3"><small>04</small>Writing</button>
-    <button data-go="contact" style="--i:4"><small>05</small><i>Say</i>&nbsp;hi</button>
+    <button data-go="brand" style="--i:4"><small>05</small>Brand</button>
+    <button data-go="contact" style="--i:5"><small>06</small><i>Say</i>&nbsp;hi</button>
   </nav>
   <div class="menu-foot"><a href="https://open.spotify.com/playlist/2txMQqT5a0Ew4l3ZG0NPfH" target="_blank" rel="noopener">On repeat · my playlist ↗</a></div>
 </div>
@@ -969,6 +1012,16 @@ body.menu-open .logo{opacity:1}
 <div class="art-corner" id="artCorner" aria-hidden="true"></div>
 <footer class="foot" id="foot"></footer>
 <div class="peek" id="peek" aria-hidden="true"></div>
+
+<!-- ============ BRAND ============ -->
+<main class="page away" id="brand" aria-label="Brand">
+  <section class="rh-hero" style="min-height:80vh">
+    <h1 class="rh"><span><b style="--i:0">Brands</b></span><span><b style="--i:1">I</b></span><span><b style="--i:2">Made</b></span></h1>
+    <div class="rh-foot"><span class="l">Brand<i>↘</i></span><div class="r"><small>For</small>Plonky, Fleeep and Churble</div></div>
+  </section>
+  <div id="brands"></div>
+  <footer class="pagefoot"><span><button class="homelink" data-go="home">LYDIA</button></span><span>Open to roles</span></footer>
+</main>
 
 <!-- ============ WORK (archive) ============ -->
 <main class="page away" id="work" aria-label="Work">
@@ -1338,8 +1391,8 @@ body.menu-open .logo{opacity:1}
     const k = Math.max(-5, Math.min(5, V.v * .12));
     $$('.skew', scroller).forEach(el => el.style.transform = still ? '' : `skewY(${(-k).toFixed(2)}deg)`);
   }
-  vel.contact = { last: 0, v: 0 }; vel.writing = { last: 0, v: 0 }; vel.work = { last: 0, v: 0 };
-  (function skewLoop() { if (view === 'home') skewFor(home, 'home'); if (view === 'about') skewFor(about, 'about'); if (view === 'contact') skewFor($('#contact'), 'contact'); if (view === 'writing') skewFor($('#writing'), 'writing'); if (view === 'work') skewFor(work, 'work'); requestAnimationFrame(skewLoop); })();
+  vel.contact = { last: 0, v: 0 }; vel.writing = { last: 0, v: 0 }; vel.brand = { last: 0, v: 0 }; vel.work = { last: 0, v: 0 };
+  (function skewLoop() { if (view === 'home') skewFor(home, 'home'); if (view === 'about') skewFor(about, 'about'); if (view === 'contact') skewFor($('#contact'), 'contact'); if (view === 'writing') skewFor($('#writing'), 'writing'); if (view === 'brand') skewFor(brandEl, 'brand'); if (view === 'work') skewFor(work, 'work'); requestAnimationFrame(skewLoop); })();
   home.addEventListener('scroll', () => { requestAnimationFrame(homeScroll); body.classList.remove('hovering'); }, { passive: true });
   addEventListener('resize', () => { measure(); homeScroll(); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(e.target.matches('[data-lit]') ? 'lit' : 'seen'); } }), { threshold: .35 });
@@ -1834,7 +1887,7 @@ body.menu-open .logo{opacity:1}
   function revealRh(pg) { const h = pg.querySelector('.rh'); if (!h) return; h.classList.remove('in'); void h.offsetWidth; h.classList.add('in'); }
   function show(v, opts) {
     const prev = view; view = v;
-    home.classList.toggle('away', v !== 'home'); about.classList.toggle('away', v !== 'about'); work.classList.toggle('away', v !== 'work'); caseEl.classList.toggle('away', v !== 'project'); contact.classList.toggle('away', v !== 'contact'); writing.classList.toggle('away', v !== 'writing');
+    home.classList.toggle('away', v !== 'home'); about.classList.toggle('away', v !== 'about'); work.classList.toggle('away', v !== 'work'); caseEl.classList.toggle('away', v !== 'project'); contact.classList.toggle('away', v !== 'contact'); writing.classList.toggle('away', v !== 'writing'); brandEl.classList.toggle('away', v !== 'brand');
     $('#np').classList.toggle('hide', false);
     $('#sayLayer').hidden = true; $('#artCorner').innerHTML = ''; foot(v);
     big.classList.toggle('gone', v !== 'home'); body.classList.toggle('intro', false); body.classList.remove('hovering');
@@ -1843,6 +1896,7 @@ body.menu-open .logo{opacity:1}
     else if (v === 'about') { about.scrollTop = 0; requestAnimationFrame(() => { galScroll(); revealRh(about); }); setHash('about'); }
     else if (v === 'work') { if (prev !== 'project') work.scrollTop = 0; if ('cat' in opts) wfilter(opts.cat); requestAnimationFrame(() => { workScroll(); if (prev !== 'project') revealRh(work); }); setHash('work'); }
     else if (v === 'project') { const p = P[opts.i]; last = opts.i; if (prev !== 'project') backTo = prev === 'home' ? 'home' : 'work'; buildCase(p); setHash(p.id); }
+    else if (v === 'brand') { buildBrand(); brandEl.scrollTop = 0; requestAnimationFrame(() => revealRh(brandEl)); setHash('brand'); }
     else { const pg = v === 'contact' ? contact : writing; pg.scrollTop = 0; requestAnimationFrame(() => revealRh(pg)); setHash(v); }
   }
   let clickX = innerWidth / 2, clickY = innerHeight / 2;
@@ -1850,7 +1904,7 @@ body.menu-open .logo{opacity:1}
   async function go(v, opts = {}) {
     closeMenu();
     if (v === 'project' && view === 'project' && opts.i === last) { caseEl.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
-    if (v === view && v !== 'project') { const pg = { home, about, contact, writing, work }[v]; if (pg) pg.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
+    if (v === view && v !== 'project') { const pg = { home, about, contact, writing, work, brand: brandEl }[v]; if (pg) pg.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
     if (busy) return; busy = true;
     body.classList.add('switching'); await sleep(300);
     show(v, opts); await sleep(40);
@@ -1873,10 +1927,65 @@ body.menu-open .logo{opacity:1}
   addEventListener('keydown', e => { if (e.key === 'Escape' && view === 'project') backTo === 'home' ? go('home') : go('work', { at: last }); });
 
 
+  /* ---------- brand ---------- */
+  const brandEl = $('#brand');
+  const BD_I = 'images/brand/';
+  const bdSw = list => `<div class="bd-sw">${list.map(([n, h, ink]) => `<div${/^#f[a-f]f[a-f]f[a-f]$/i.test(h) ? ' class="lt"' : ''} style="background:${h};color:${ink || '#fff'}"><b>${n}</b><span>${h}</span></div>`).join('')}</div>`;
+  const bdTile = (cls, inner, lab, style = '') => `<div class="bd-bt ${cls}"${style ? ` style="${style}"` : ''}>${inner}${lab ? `<span class="bd-lab">${lab}</span>` : ''}</div>`;
+  const bdTyp = (fam, name, glyph, w) => `<div class="bd-tp" style="font-family:${fam}"><span class="bd-aa" style="font-weight:${w}">Aa</span><span class="bd-nm" style="font-weight:${w}">${name}</span><span class="bd-gl">${glyph}</span></div>`;
+  const BD_ABC = 'Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk 0123456789';
+  const bdFig = (src, name, cls = '') => `<figure><img src="${src}" alt="${name}" loading="lazy"${cls}>${name ? `<figcaption>${name}</figcaption>` : ''}</figure>`;
+  const BD_TILE = [['C', '#ff5a5f', '#d63c41'], ['H', '#ffc933', '#e0a400'], ['U', '#3a8dff', '#1f6cd6'], ['R', '#3ecf7a', '#28a95f'], ['B', '#ff8fb8', '#e2669a'], ['L', '#7b4dff', '#5b30d6'], ['E', '#fff', '#d9e6ff']];
+  const BD_ROT = [-5, 3, -2, 4, -3, 5, -4];
+  const bdTiles = `<div class="bd-tiles" role="img" aria-label="Churble">${BD_TILE.map(([l, c, sh], k) => `<i style="--r:${BD_ROT[k]}deg;--k:${k};background:${c};box-shadow:0 .1em 0 ${sh}${l === 'E' ? ';color:#1f6cd6;outline:2px solid #e6e6ee;outline-offset:-2px' : ''}">${l}</i>`).join('')}</div>`;
+  const BD_STICK = [['mic', 14, 6, 9, -8], ['voice', 8, 38, 20, 4], ['quote', 72, 8, 9, 10], ['photo', 82, 46, 11, -6], ['palette', 30, 70, 12, 0], ['note', 52, 14, 9, 8], ['check', 60, 62, 13, -4], ['link', 36, 34, 14, -3], ['squiggle', 6, 78, 10, 0], ['tag', 84, 80, 9, 6], ['head', 22, 18, 7, 0], ['lock', 70, 36, 7, -10]];
+  const BRANDS = [
+    { id: 'plonky', n: 'Plonky', line: 'Turns a video into an Instagram carousel. Pink, round and a little silly, so it never feels like work.', cs: 'plonky',
+      html: () =>
+        bdTile('bd-s7', `<span class="bd-wm-plonky">Plonky</span>`, 'Wordmark, Gabarito 800') +
+        bdTile('bd-s5', `<img class="bd-ico" src="${BD_I}plonky/icon.svg" alt="Plonky app icon">`, 'App icon', 'background:#fff') +
+        bdTile('bd-s12', bdSw([['Pink', '#ff8fc7', '#2b0a1c'], ['Hot pink', '#ff2f8e'], ['Ink', '#231a2e'], ['Soft text', '#5a4f66'], ['Indigo', '#5b4bff'], ['Dark grey', '#2b2b2b'], ['Paper', '#fafafa', '#231a2e']]), '') +
+        bdTile('bd-s4', bdTyp('"Gabarito",var(--sans)', 'Gabarito', BD_ABC, 800), 'Type') +
+        bdTile('bd-s8 bd-img', `<img src="${BD_I}plonky/fetch.jpg" alt="Five slides of a dog chasing a ball, lining up across a carousel" loading="lazy">`, 'Hero carousel') +
+        bdTile('bd-s6 bd-img', `<img src="${BD_I}plonky/fruit.jpg" alt="Sample carousel: Squeeze the day" loading="lazy">`, '') +
+        bdTile('bd-s6 bd-img', `<img src="${BD_I}plonky/gelato.jpg" alt="Sample carousel: Five scoops, zero regrets" loading="lazy">`, '') },
+    { id: 'fleeep', n: 'Fleeep', line: 'A notes app for people who make things. Three stacked cards for the mark, and stickers for everything you can save.', cs: 'fleeep',
+      html: () =>
+        bdTile('bd-s7', `<span class="bd-wm-fleeep"><img src="${BD_I}fleeep/stack.svg" alt="">fleeep</span>`, 'Logo') +
+        bdTile('bd-s5 bd-dk', `<img class="bd-ico" src="${BD_I}fleeep/mono.svg" alt="Fleeep mono mark" style="filter:invert(1)">`, 'Mono mark', 'background:#111') +
+        bdTile('bd-s12', bdSw([['Blue', '#6FA3E0'], ['Pink', '#EE8E98'], ['Yellow', '#F2B94B', '#111'], ['Green', '#8FD4A5', '#111'], ['Orange', '#F28C5E'], ['Ink', '#111111'], ['Paper', '#FAFAFA', '#111']]), '') +
+        bdTile('bd-s4', bdTyp('var(--sans)', 'Geist', BD_ABC, 700), 'Type') +
+        bdTile('bd-s8', `<div class="bd-wall">${BD_STICK.map(([k, x, y, w, r], i) => `<img src="${BD_I}fleeep/st-${k}.svg" alt="" style="--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--k:${i}">`).join('')}</div>`, 'Stickers') +
+        bdTile('bd-s4', `<img class="bd-ico" src="${BD_I}fleeep/icon.png" alt="Fleeep app icon">`, 'App icon', 'background:#fff') +
+        bdTile('bd-s8 bd-img', `<img src="${BD_I}fleeep/landing.jpg" alt="Fleeep landing frame: Every idea, close at hand, with stickers around it" loading="lazy">`, '') },
+    { id: 'churble', n: 'Churble', line: 'Spelling, vocabulary and words, with Pip and friends. Formerly Warble. Chunky, bright and made to be tapped.', cs: 'warble',
+      html: () =>
+        bdTile('bd-s7', bdTiles, 'Wordmark, Fredoka 700') +
+        bdTile('bd-s5', `<img class="bd-ico" src="${BD_I}churble/icon.svg" alt="Churble app icon with Pip">`, 'App icon', 'background:#fff') +
+        bdTile('bd-s12', bdSw([['Sunshine', '#ffc933', '#1d1b4b'], ['Grass', '#3ecf7a', '#1d1b4b'], ['Sky', '#3a8dff'], ['Coral', '#ff5a5f'], ['Grape', '#7b4dff'], ['Bubblegum', '#ff8fb8', '#1d1b4b'], ['Ink', '#1d1b4b'], ['Snow', '#fafafa', '#1d1b4b']]), '') +
+        bdTile('bd-s4', bdTyp('"Fredoka",var(--sans)', 'Fredoka', BD_ABC, 700), 'Headings') +
+        bdTile('bd-s4', bdTyp('"Lexend",var(--sans)', 'Lexend', BD_ABC, 400), 'Reading') +
+        bdTile('bd-s4', `<div class="bd-row bd-sm">${['cool', 'wink-glasses', 'rainbow'].map(k => bdFig(`${BD_I}churble/pip-${k}.webp`, '')).join('')}</div>`, 'Pip') +
+        bdTile('bd-s12', `<div class="bd-row">${[['pip-surprised', 'Pip'], ['dottie', 'Dottie'], ['barnaby', 'Barnaby'], ['coco', 'Coco'], ['ziggy', 'Ziggy'], ['juno', 'Juno']].map(([f, n]) => bdFig(`${BD_I}churble/${f}.${f.startsWith('pip') ? 'webp' : 'svg'}`, n)).join('')}</div>`, 'The cast') +
+        bdTile('bd-s12', `<div class="bd-row bd-sm">${['01-hatchling', '02-robin', '03-jay', '04-kingfisher', '05-cardinal', '06-eagle', '07-phoenix', '08-legend'].map(k => bdFig(`${BD_I}churble/kit-${k}-league.svg`, '')).join('')}</div>`, 'Leagues') +
+        bdTile('bd-s6', `<div class="bd-row bd-sm">${['03-wise-owl', '07-speed-demon', '11-spelling-champ', '15-cool-under-pressure'].map(k => bdFig(`${BD_I}churble/kit-${k}-gold.svg`, '')).join('')}</div>`, 'Badges') +
+        bdTile('bd-s6', `<div class="bd-row bd-sm">${['08-streak-flame-lit', '07-streak-extended', '01-streak-freeze', '05-streak-at-risk'].map(k => bdFig(`${BD_I}churble/kit-${k}.svg`, '')).join('')}</div>`, 'Streaks') }
+  ];
+  let brandBuilt = false;
+  function buildBrand() {
+    if (brandBuilt) return; brandBuilt = true;
+    const fl = document.createElement('link'); fl.rel = 'stylesheet';
+    fl.href = 'https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Fredoka:wght@700&family=Lexend:wght@400&display=swap';
+    document.head.appendChild(fl);
+    $('#brands').innerHTML = BRANDS.map(b => `<section class="bd-br" id="br-${b.id}" aria-label="${b.n}"><header class="bd-br-h"><h2>${b.n}</h2><p>${b.line}</p><button class="bd-cs" data-open="${b.cs}" data-mag>Case study →</button></header><div class="bd-bg-grid">${b.html()}</div></section>`).join('');
+    const bio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('bd-seen'); bio.unobserve(e.target); } }), { root: brandEl, threshold: .12 });
+    $$('.bd-bt', brandEl).forEach(t => bio.observe(t));
+  }
+
   /* ---------- start ---------- */
   const pm = location.pathname.match(/\/work\/([\w-]+)/), h = pm ? pm[1] : location.hash.slice(1), pi = byId(h);
   if (pi >= 0) show('project', { i: pi });
-  else if (['work', 'about', 'contact', 'writing'].includes(h)) show(h, {});
+  else if (['work', 'about', 'contact', 'writing', 'brand'].includes(h)) show(h, {});
   else {
     show('home', {}); measure(); homeScroll();
     if (!still) { big.classList.add('rise'); LQ['2'].v = 70; LQ['2'].goal = 0;  }
