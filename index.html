@@ -1984,7 +1984,7 @@ body.menu-open .logo{opacity:1}
         bdTile('bd-s12', `<div class="bd-row bd-sm">${['01-hatchling', '02-robin', '03-jay', '04-kingfisher', '05-cardinal', '06-eagle', '07-phoenix', '08-legend'].map(k => bdFig(`${BD_I}churble/kit-${k}-league.svg`, '')).join('')}</div>`, 'Leagues') +
         bdTile('bd-s6', `<div class="bd-row bd-sm">${['03-wise-owl', '07-speed-demon', '11-spelling-champ', '15-cool-under-pressure'].map(k => bdFig(`${BD_I}churble/kit-${k}-gold.svg`, '')).join('')}</div>`, 'Badges') +
         bdTile('bd-s6', `<div class="bd-row bd-sm">${['08-streak-flame-lit', '07-streak-extended', '01-streak-freeze', '05-streak-at-risk'].map(k => bdFig(`${BD_I}churble/kit-${k}.svg`, '')).join('')}</div>`, 'Streaks') +
-        bdMerch('churble', [['tee', 1.267, 'Churble T-shirt with Pip'], ['mugs', 1.72, 'Two Churble mugs'], ['stickers', 1.431, 'Churble stickers on a laptop']]) }
+        bdMerch('churble', [['tee', 1.267, 'Churble T-shirt with Pip'], ['mugs', 1.72, 'Two Churble mugs'], ['sheets', 0.727, 'Two Churble sticker sheets on a desk']]) }
   ];
   const bdMerch = (id, list) => bdTile('bd-s12 bd-merch', `<div class="bd-mrow">${list.map(([f, ar, alt]) => `<figure style="--ar:${ar}"><img src="${BD_I}${id}/merch-${f}.jpg" alt="${alt}" loading="lazy"></figure>`).join('')}</div>`, 'Merch');
   let brandBuilt = false;
