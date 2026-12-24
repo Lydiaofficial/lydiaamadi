@@ -837,7 +837,12 @@ body.menu-open .logo{opacity:1}
 .bd-row.bd-sm img{width:clamp(54px,6.4vw,100px)}
 #brand .pagefoot{margin-top:8vh}
 .bd-s3{}
-@media (max-width:760px){.bd-s3,.bd-s7,.bd-s5,.bd-s6,.bd-s4,.bd-s8{grid-column:span 12}.bd-br-h{grid-template-columns:1fr}.bd-br-h .bd-cs{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+.bd-bt.bd-merch{display:flex;flex-direction:column;min-height:0;padding:clamp(14px,1.6vw,24px) clamp(14px,1.6vw,24px) 0}
+.bd-mrow{display:flex;gap:clamp(10px,1.2vw,16px);width:100%}
+.bd-mrow figure{margin:0;flex:var(--ar) 1 0;min-width:0}
+.bd-mrow img{display:block;width:100%;height:auto;border-radius:clamp(8px,1vw,14px)}
+.bd-bt.bd-merch .bd-lab{position:static;padding:12px 0 14px}
+@media (max-width:760px){.bd-mrow{flex-direction:column}.bd-mrow figure{flex:none}.bd-s3,.bd-s7,.bd-s5,.bd-s6,.bd-s4,.bd-s8{grid-column:span 12}.bd-br-h{grid-template-columns:1fr}.bd-br-h .bd-cs{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
 @media (prefers-reduced-motion:reduce){.bd-bt{opacity:1;transform:none;filter:none;transition:none}.bd-tiles i,.bd-wall img{animation:none}}
 </style>
 </head>
@@ -1955,7 +1960,8 @@ body.menu-open .logo{opacity:1}
         bdTile('bd-s4', bdTyp('"Gabarito",var(--sans)', 'Gabarito', BD_ABC, 800), 'Type') +
         bdTile('bd-s8 bd-img', `<img src="${BD_I}plonky/fetch.jpg" alt="Five slides of a dog chasing a ball, lining up across a carousel" loading="lazy">`, 'Hero carousel') +
         bdTile('bd-s4 bd-vid', `<video src="${BD_I}plonky/fetch.mp4" poster="${BD_I}plonky/fetch-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The fetch film: a dog chases a ball across five slides"></video>`, 'Motion') +
-        bdTile('bd-s8 bd-frame', `<img src="${BD_I}plonky/fruit.jpg" alt="Sample carousel: Squeeze the day" loading="lazy"><img src="${BD_I}plonky/gelato.jpg" alt="Sample carousel: Five scoops, zero regrets" loading="lazy">`, 'Sample carousels') },
+        bdTile('bd-s8 bd-frame', `<img src="${BD_I}plonky/fruit.jpg" alt="Sample carousel: Squeeze the day" loading="lazy"><img src="${BD_I}plonky/gelato.jpg" alt="Sample carousel: Five scoops, zero regrets" loading="lazy">`, 'Sample carousels') +
+        bdMerch('plonky', [['tote', .8, 'Plonky tote bag'], ['mug', 1, 'Plonky mug'], ['stickers', 1.437, 'Plonky stickers on a laptop']]) },
     { id: 'fleeep', n: 'Fleeep', line: 'A notes app for people who make things. Three stacked cards for the mark, and stickers for everything you can save.', cs: 'fleeep',
       html: () =>
         bdTile('bd-s6', `<span class="bd-wm-fleeep"><img src="${BD_I}fleeep/stack.svg" alt="">fleeep</span>`, 'Logo') +
@@ -1965,7 +1971,8 @@ body.menu-open .logo{opacity:1}
         bdTile('bd-s4', bdTyp('var(--sans)', 'Geist', BD_ABC, 700), 'Type') +
         bdTile('bd-s8', `<div class="bd-wall">${BD_STICK.map(([k, x, y, w, r], i) => `<img src="${BD_I}fleeep/st-${k}.svg" alt="" style="--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--k:${i}">`).join('')}</div>`, 'Stickers') +
         bdTile('bd-s4 bd-vid', `<video src="${BD_I}fleeep/promo.mp4" poster="${BD_I}fleeep/promo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Fleeep promo film"></video>`, 'Motion') +
-        bdTile('bd-s8 bd-frame', `<img src="${BD_I}fleeep/landing.jpg" alt="Fleeep landing frame: Every idea, close at hand, with stickers around it" loading="lazy">`, 'Landing frame') },
+        bdTile('bd-s8 bd-frame', `<img src="${BD_I}fleeep/landing.jpg" alt="Fleeep landing frame: Every idea, close at hand, with stickers around it" loading="lazy">`, 'Landing frame') +
+        bdMerch('fleeep', [['notebook', .906, 'Fleeep notebook with sticker cover'], ['tote', 1.158, 'Fleeep tote bag'], ['mug', .914, 'Fleeep mug']]) },
     { id: 'churble', n: 'Churble', line: 'Spelling, vocabulary and words, with Pip and friends. Formerly Warble. Chunky, bright and made to be tapped.', cs: 'warble',
       html: () =>
         bdTile('bd-s7', bdTiles, 'Wordmark, Fredoka 700') +
@@ -1977,8 +1984,10 @@ body.menu-open .logo{opacity:1}
         bdTile('bd-s12', `<div class="bd-row">${[['pip-surprised', 'Pip'], ['dottie', 'Dottie'], ['barnaby', 'Barnaby'], ['coco', 'Coco'], ['ziggy', 'Ziggy'], ['juno', 'Juno']].map(([f, n]) => bdFig(`${BD_I}churble/${f}.${f.startsWith('pip') ? 'webp' : 'svg'}`, n)).join('')}</div>`, 'The cast') +
         bdTile('bd-s12', `<div class="bd-row bd-sm">${['01-hatchling', '02-robin', '03-jay', '04-kingfisher', '05-cardinal', '06-eagle', '07-phoenix', '08-legend'].map(k => bdFig(`${BD_I}churble/kit-${k}-league.svg`, '')).join('')}</div>`, 'Leagues') +
         bdTile('bd-s6', `<div class="bd-row bd-sm">${['03-wise-owl', '07-speed-demon', '11-spelling-champ', '15-cool-under-pressure'].map(k => bdFig(`${BD_I}churble/kit-${k}-gold.svg`, '')).join('')}</div>`, 'Badges') +
-        bdTile('bd-s6', `<div class="bd-row bd-sm">${['08-streak-flame-lit', '07-streak-extended', '01-streak-freeze', '05-streak-at-risk'].map(k => bdFig(`${BD_I}churble/kit-${k}.svg`, '')).join('')}</div>`, 'Streaks') }
+        bdTile('bd-s6', `<div class="bd-row bd-sm">${['08-streak-flame-lit', '07-streak-extended', '01-streak-freeze', '05-streak-at-risk'].map(k => bdFig(`${BD_I}churble/kit-${k}.svg`, '')).join('')}</div>`, 'Streaks') +
+        bdMerch('churble', [['tee', 1.267, 'Churble T-shirt with Pip'], ['mugs', 1.72, 'Two Churble mugs'], ['stickers', 1.431, 'Churble stickers on a laptop']]) }
   ];
+  const bdMerch = (id, list) => bdTile('bd-s12 bd-merch', `<div class="bd-mrow">${list.map(([f, ar, alt]) => `<figure style="--ar:${ar}"><img src="${BD_I}${id}/merch-${f}.jpg" alt="${alt}" loading="lazy"></figure>`).join('')}</div>`, 'Merch');
   let brandBuilt = false;
   function buildBrand() {
     if (brandBuilt) return; brandBuilt = true;
