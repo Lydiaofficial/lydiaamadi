@@ -1288,11 +1288,11 @@ body.menu-open .logo{opacity:1}
     pyrios:     { col: 'L', dev: 'desk',  w: '100%', o: 12, d: 'Supercar house site', tag: 'Web design / Motion / Build', ang: '12deg', bg: null, screen: null },
     warble:     { col: 'L', dev: 'phone', w: '78%',  o: 16, d: 'Spelling game', tag: 'Game design / Build', ang: '16deg', bg: null, screen: null, shot: 0 },
     radiograph: { col: 'R', dev: 'desk',  w: '100%', o: 15, d: 'Radio archive', tag: 'Product design / Build', ang: '-14deg', bg: null, screen: null, shot: 3 },
-    plonky:     { col: 'R', dev: 'phone', w: '78%',  o: 17, d: 'Video to carousel', tag: 'Product design / Build', ang: '-22deg', bg: null, screen: null, shot: 3 },
+    plonky:     { col: 'R', dev: 'desk',  w: '100%', o: 17, d: 'Video to carousel', tag: 'Product design / Build', ang: '-22deg', bg: null, screen: null, desk: 'images/plonky/d00.jpg' },
     aethon:     { col: 'L', dev: 'desk',  w: '100%', o: 11, d: 'Aerospace site', tag: 'Web design / Motion / Build', ang: '-18deg', bg: null, screen: null }
   };
   Object.keys(BGS).forEach(id => { if (LAYOUT[id]) LAYOUT[id].bg = BGS[id]; });
-  Object.keys(SHOTS).forEach(id => { if (LAYOUT[id]) LAYOUT[id].screen = SHOTS[id][LAYOUT[id].shot ?? (LAYOUT[id].dev === 'desk' ? 0 : 2)] || SHOTS[id][0]; });
+  Object.keys(SHOTS).forEach(id => { if (LAYOUT[id]) LAYOUT[id].screen = LAYOUT[id].desk || SHOTS[id][LAYOUT[id].shot ?? (LAYOUT[id].dev === 'desk' ? 0 : 2)] || SHOTS[id][0]; });
 
   /* browser chrome for desktop mockups */
   const DARKWEB = { aethon: 1, pyrios: 1, pfw: 1 };
